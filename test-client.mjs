@@ -73,4 +73,18 @@ assert.match(source, /origin === 'usage' \? \[h\('div', \{ className: 'hud-divid
 assert.equal(source.includes('（北京时间）'), false)
 assert.equal(source.includes('formatClock'), false)
 
+// Only clickable controls receive frames; display rows stay plain.
+const cssRule = (name) => {
+  const match = source.match(new RegExp(`\\.${name} \\{([^}]*)\\}`))
+  assert.ok(match, `missing CSS rule .${name}`)
+  return match[1]
+}
+assert.match(cssRule('hud-btn'), /border: 1px solid var\(--hud-choice-line/)
+assert.match(cssRule('hud-choice'), /border: 1px solid var\(--hud-choice-line/)
+assert.match(cssRule('hud-input'), /border: 1px solid var\(--hud-choice-line/)
+for (const row of ['hud-kv', 'hud-token-row', 'hud-est-row', 'hud-setting-row']) {
+  assert.equal(cssRule(row).includes('border'), false, `.${row} must remain unframed`)
+  assert.equal(cssRule(row).includes('background'), false, `.${row} must remain transparent`)
+}
+
 console.log('test-client: ok')
