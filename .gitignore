@@ -1,0 +1,7 @@
+# Installed dependencies are restored from package.json; the release zip
+# already contains zod for one-click installation.
+node_modules/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

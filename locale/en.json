@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Account usage HUD",
+    "description": "Shows the DeepSeek account balance and peak/off-peak status in the sidebar, plus per-conversation tokens and estimated cost in the conversation header."
+  }
+}
