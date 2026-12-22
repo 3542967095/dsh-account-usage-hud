@@ -87,4 +87,24 @@ for (const row of ['hud-kv', 'hud-token-row', 'hud-est-row', 'hud-setting-row'])
   assert.equal(cssRule(row).includes('background'), false, `.${row} must remain transparent`)
 }
 
+// Settings header: [恢复默认] --2x gap-- [返回] --1x gap-- [关闭], no bottom actions.
+const settingsSource = source.slice(
+  source.indexOf('function SettingsPanel('),
+  source.indexOf('/* --------------------------- sidebar component'),
+)
+assert.ok(settingsSource.length > 1000)
+assert.equal(settingsSource.includes("'完成'"), false)
+assert.equal(source.includes('hud-settings-footer'), false)
+assert.ok(settingsSource.includes("h('div', { className: 'hud-title' }, '设置')"))
+const resetAt = settingsSource.indexOf("onClick: restore }, '恢复默认'")
+const backAt = settingsSource.indexOf("onClick: onBack }, '返回'")
+const closeAt = settingsSource.indexOf("onClick: onClose }, '关闭'")
+assert.ok(resetAt > 0 && resetAt < backAt && backAt < closeAt, 'top action order must be 恢复默认 → 返回 → 关闭')
+assert.ok(settingsSource.indexOf("hud-settings-actions") < resetAt)
+assert.ok(settingsSource.indexOf("hud-settings-nav") > resetAt && settingsSource.indexOf("hud-settings-nav") < backAt)
+const px = (name) => Number(cssRule(name).match(/gap:\s*([\d.]+)px/)[1])
+assert.equal(px('hud-settings-actions'), 8)
+assert.equal(px('hud-settings-nav'), 4)
+assert.equal(px('hud-settings-actions'), px('hud-settings-nav') * 2)
+
 console.log('test-client: ok')

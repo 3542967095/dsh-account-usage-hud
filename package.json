@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-account-usage-hud",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "Shows the DeepSeek account balance and peak/off-peak label in the sidebar, with per-conversation token and estimated cost details.",
   "license": "MIT",

@@ -23,12 +23,12 @@ let response = ready
 const account = {
   async getBalance(metadata) {
     calls += 1
-    assert.equal(metadata.version, '0.2.2')
+    assert.equal(metadata.version, '0.2.3')
     assert.equal(typeof metadata.timezoneOffsetSeconds, 'number')
     return response
   },
 }
-const reader = createBalanceReader({ getAccount: () => account, now: () => clock, version: '0.2.2' })
+const reader = createBalanceReader({ getAccount: () => account, now: () => clock, version: '0.2.3' })
 let result = await reader.read({ maxAgeMs: 60_000 })
 assert.equal(result.ok, true)
 assert.equal(result.balance.total, '12.34')
@@ -75,14 +75,14 @@ response = { status: 'failed' }
 clock += 6_000
 result = await reader.read({ force: true })
 assert.equal(result.code, 'balance-failed')
-const noService = createBalanceReader({ getAccount: () => undefined, version: '0.2.2' })
+const noService = createBalanceReader({ getAccount: () => undefined, version: '0.2.3' })
 assert.equal((await noService.read()).code, 'account-service-unavailable')
 
 // A hung account call times out cleanly instead of blocking the popover forever.
 const hung = createBalanceReader({
   getAccount: () => ({ getBalance: () => new Promise(() => {}) }),
   timeoutMs: 12,
-  version: '0.2.2',
+  version: '0.2.3',
 })
 const timed = await hung.read()
 assert.equal(timed.ok, false)
@@ -91,7 +91,7 @@ assert.equal(timed.code, 'balance-timeout')
 // Throwing account service is caught.
 const broken = createBalanceReader({
   getAccount: () => ({ getBalance: async () => { throw new Error('network') } }),
-  version: '0.2.2',
+  version: '0.2.3',
 })
 assert.equal((await broken.read()).code, 'balance-error')
 
