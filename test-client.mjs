@@ -103,8 +103,8 @@ assert.ok(resetAt > 0 && resetAt < backAt && backAt < closeAt, 'top action order
 assert.ok(settingsSource.indexOf("hud-settings-actions") < resetAt)
 assert.ok(settingsSource.indexOf("hud-settings-nav") > resetAt && settingsSource.indexOf("hud-settings-nav") < backAt)
 const px = (name) => Number(cssRule(name).match(/gap:\s*([\d.]+)px/)[1])
-assert.equal(px('hud-settings-actions'), 8)
-assert.equal(px('hud-settings-nav'), 4)
+assert.equal(px('hud-settings-actions'), 16)
+assert.equal(px('hud-settings-nav'), 8)
 assert.equal(px('hud-settings-actions'), px('hud-settings-nav') * 2)
 
 console.log('test-client: ok')
