@@ -27,6 +27,7 @@
   },
   "files": [
     "lib/index.js",
+    "lib/balance.js",
     "lib/ledger.js",
     "lib/periods.js",
     "lib/projection.js",
